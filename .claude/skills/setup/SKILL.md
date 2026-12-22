@@ -41,6 +41,26 @@ For CLI access, record the command name or invocation pattern without credential
 For app or other access, record a short operational description.
 Keep the user's model names exactly as given.
 
+## More than one video model (local addition)
+
+After question 5, ask one more question:
+
+> Do you use a second video model for some scenes?
+
+If yes, ask the access question for it as well, then ask which of the two is the primary.
+Record the primary and each alternate separately.
+
+When the user names a model reached through Higgsfield, read `references/higgsfield-video-models.md` in this skill's folder.
+Take from it only the rows for the models the user named: the Higgsfield model ID, duration range, top resolution, reference budget, start/end frame support, and whether a cheap draft can be finalized later.
+If the user names a Higgsfield model that file does not list, check its limits with the Higgsfield `models_explore` tool, or ask the user, and record what you find.
+Record Higgsfield access as `Higgsfield (MCP tools)` or `Higgsfield (CLI: higgsfield)`, as the user says.
+This does not let you suggest a model: the file is a lookup for models the user has already named.
+
+Add the scene-level routing rule from that file to the shared section: one video model per scene, never mixed within a scene.
+
+For question 6, also accept `30 s one-shot` as an answer when every recorded video model generates 30 seconds.
+Record it as `Clip length habit: 10–15 s; 30 s one-shot allowed`, so film-breakdown and shot-prompt know the four-beat mode is in use.
+
 ## Build the shared section
 
 Create one section with this shape:
@@ -57,6 +77,17 @@ Create one section with this shape:
 ### Working defaults
 - Clip length habit: `<number or range in seconds>`
 - Output folder: `<project-relative or absolute path>`
+```
+
+When the user has more than one video model (local addition), write the video block this way instead:
+
+```markdown
+### Video models
+- Primary: `<model name>` (`<Higgsfield model ID, if any>`) — access: `<access>`
+  - limits: `<duration range>`, `<top resolution>`, refs `<images>/<videos>/<audio>`, start/end frame `<yes|no>`, draft-then-finalize `<yes|no>`
+- Alternate: `<model name>` (`<Higgsfield model ID, if any>`) — access: `<access>`
+  - limits: `<same fields>`
+- Routing: one video model per scene, recorded on the scene row and in every prompt header; never mixed within a scene.
 ```
 
 Add one bullet per image model.

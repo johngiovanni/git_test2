@@ -73,6 +73,10 @@ Do not add cinematic complexity that the row is not testing.
 Give the prompts to the user for their configured image workflow, or use the access method they provided.
 Save each static result beside the passport under the matching `/assets/<type>/` folder with a versioned test filename.
 Record each output path in the row's `Result` cell.
+When the shared section records Higgsfield access for the image model (local addition), you may run the test images yourself.
+Pass the passport's approved reference sheets by their recorded media IDs, use the configured image model only, show the total cost of the whole matrix first, and generate only after the user agrees.
+Use the Higgsfield batch tools for the matrix, and record each job ID with its output path in the row's `Result` cell.
+Stress tests stay static images; never run them on a video model.
 Review every output against the passport and references.
 For characters, check face, hair, age cues, build, wardrobe, distinctive details, and variant state.
 For locations, check layout, landmarks, materials, palette, light character, and grade.

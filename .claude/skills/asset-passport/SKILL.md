@@ -78,6 +78,14 @@ For a state variant, include the full invariant identity and the variant's exact
 Save each generated reference sheet beside its passport under the matching `/assets/<type>/` folder.
 Give every sheet a versioned filename and record that exact path in the passport.
 
+### Run the sheet on Higgsfield (local addition)
+
+When the shared section records Higgsfield access for the image model, you may generate the reference sheet yourself.
+Use the image model the user configured; never switch to another.
+Get the cost with the Higgsfield cost estimate tool, show it, and generate only after the user agrees.
+Save the result under the matching `/assets/<type>/` folder with a versioned filename, and record its Higgsfield job ID and media ID in the passport next to the file path.
+Once the user approves the sheet, it is never regenerated: later skills reuse that same media ID.
+
 ## Create the passport file
 
 Choose the matching folder:

@@ -90,6 +90,34 @@ Target 10–15 seconds per clip.
 If a card contains multiple actions, split it into separate shots.
 If a single action cannot fit the target duration, ask the user how to divide or simplify it.
 
+## 30-second one-shot mode (local addition)
+
+Use this mode only when the `## AI film studio` section allows `30 s one-shot` and the scene's video model generates 30 seconds.
+Ask the user before turning any card into a one-shot; never pick the mode silently.
+
+A one-shot is one continuous shot of 30 seconds with one dramatic arc in four timed beats:
+
+| Beat | Time | Job |
+|---|---|---|
+| 1 | 0–6 s | sets the scene |
+| 2 | 6–14 s | builds |
+| 3 | 14–24 s | turns |
+| 4 | 24–30 s | resolves |
+
+Keep the 22 fields; add no field.
+Write `30 s — one-shot` in Running time.
+In Description, write one line per beat with its timestamps.
+Each beat carries one action; a beat that holds two actions is split, or the card goes back to standard 10–15 second shots.
+Treat Cut type and Transition as the cut into and out of the whole one-shot.
+In the validation step, a one-shot card passes the duration check at 30 seconds instead of 10–15.
+
+## Video model per scene (local addition)
+
+When the `## AI film studio` section lists more than one video model, ask which model the scene uses before writing its cards.
+Record it in the scene's Status cell as `model: <Higgsfield model ID or model name>`.
+Every shot in the scene uses that model; never mix models within a scene.
+Check each card against that model's limits in the shared section (duration, whether a shot needs a start or end frame) and flag a card that the model cannot run.
+
 ## Separate in-frame text
 
 Remove signs, screens, titles, and other in-frame text from generation instructions.
