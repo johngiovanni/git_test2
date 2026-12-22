@@ -1,0 +1,37 @@
+# Film portfolio — studio
+
+This folder (`film/`) is the studio. The file system does the remembering
+the video model cannot.
+
+## Folder map
+
+| Folder | Holds |
+|---|---|
+| `assets/characters/` | Character passports and their reference sheets |
+| `assets/locations/` | Location passports and their reference sheets |
+| `assets/props/` | Prop passports and their reference sheets |
+| `prompts/` | Shot cards and every prompt version |
+| `generations/` | Raw attempts, exactly as the model returned them |
+| `selects/` | Accepted takes only, under their final names |
+| `edit/` | The edit |
+| `color/` | Color grading |
+| `sound/` | Sound cleanup, effects and mix |
+| `master/` | Festival and platform deliverables, plus the archive |
+| `docs/` | Breakdown, visual bible, asset registry, generation log |
+
+`generations/` holds raw attempts. `selects/` holds approved takes: a take
+reaches it only after passing the acceptance checklist.
+
+## The three studio laws
+
+1. Only `selects/` is visible to the edit.
+2. Nobody but the prompt engineer enters `generations/`.
+3. Reference files are never renamed; a new version is a new file.
+
+## What git keeps
+
+Text (passports, shot cards, prompts, docs) and the reference images under
+`assets/` are committed. Video and audio files, and everything under
+`generations/`, stay out of git (see `film/.gitignore`). They live on
+Higgsfield, and their job IDs and URLs are recorded in
+`docs/generation-log.md` and in each passport.

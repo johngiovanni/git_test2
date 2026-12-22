@@ -1,0 +1,31 @@
+# Generated media stays out of git: it lives on Higgsfield, and job IDs and
+# URLs are recorded in docs/generation-log.md and in each passport.
+
+# Video and audio, anywhere in the studio
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.mxf
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.flac
+
+# Raw attempts, all file types
+generations/**
+!generations/**/
+!generations/**/.gitkeep
+
+# Finishing chain media (project files and deliverables)
+edit/**/*.prproj
+edit/**/*.drp
+edit/**/*.fcpbundle
+color/**/*.drp
+master/**/*.dcp
+master/**/*.zip
+
+# Images in assets/ (reference sheets, stress tests) are kept on purpose:
+# they are the locked references every prompt points to.
