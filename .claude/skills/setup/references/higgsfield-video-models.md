@@ -41,16 +41,36 @@ not a recommendation.
 - Draft workflow: none
 - Aspect ratios: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9
 
+## Seedance 2.6 (alternate for complex movement)
+
+- Higgsfield model ID: `seedance_2_6`
+- Provider: ByteDance
+- Duration: 4–30 s, whole seconds
+- Resolution: 720p, 1080p, 4k (no 480p)
+- Modes: `t2v`, `omni_reference`, `video_edit`, `video_extension`
+  (`extension_mode`: `forward` or `backward`)
+- References: up to 30 images across `image_references`, `start_image` and
+  `end_image`; up to 10 `video_references`; up to 10 `audio_references`
+- Start / end frame: yes (`start_image`, `end_image`, in `omni_reference` mode)
+- Native audio: yes (`generate_audio`, on by default)
+- Draft workflow: none. Every attempt is a full render at 720p or above, and
+  a 720p take re-rendered at 1080p is a new take, not the same one.
+- Aspect ratios: auto, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16
+- Use in this project: a scene moves from Seedance 2.5 to 2.6 when its
+  movement or blocking keeps failing on 2.5 (reviews credit 2.6 with
+  following detailed movement and camera instructions more closely). The
+  whole scene moves, never one shot. Iterate at the scene's final resolution.
+
 ## Differences that change a prompt or a plan
 
-| | Seedance 2.5 | Muse 2 |
-|---|---|---|
-| Top resolution | 4k | 720p |
-| Image references | 30 | 20 |
-| Video references | 10 | 5 (30 s total) |
-| Audio references | 10 | 5 |
-| Start / end frame | yes | no |
-| Cheap draft, then finalize | yes | no |
+| | Seedance 2.5 | Seedance 2.6 | Muse 2 |
+|---|---|---|---|
+| Top resolution | 4k | 4k | 720p |
+| Image references | 30 | 30 | 20 |
+| Video references | 10 | 10 | 5 (30 s total) |
+| Audio references | 10 | 10 | 5 |
+| Start / end frame | yes | yes | no |
+| Cheap draft, then finalize | yes | no | no |
 
 - A shot whose references exceed Muse 2's budget cannot run on Muse 2 as
   written: cut references or keep it on Seedance.
